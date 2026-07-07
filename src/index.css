@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Pacifico&family=Mr+Dafoe&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-mono: "Fira Code", "Courier New", monospace;
+  --font-cursive: "Mr Dafoe", "Pacifico", cursive;
+}
+
+/* Custom CSS variables for OLED optimization */
+:root {
+  --color-forest-dark: #000a02;
+  --color-forest-green: #0b3d0b;
+  --color-aurora-bright: #1f8a1f;
+  --color-aurora-cyan: #115e59;
+}
+
+/* Base custom styles to enable liquid smooth scrolling and scrollbar customization */
+html {
+  scroll-behavior: smooth;
+  background-color: #000000; /* Strict OLED Black */
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #000000;
+  cursor: none; /* Auto-disabled on mobile/fine-pointers check in component */
+}
+
+@media (pointer: fine) {
+  html, body, a, button, input, textarea, select, [role="button"], label, iframe {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  body, button, input, textarea, a, select, [role="button"], label {
+    cursor: auto !important;
+  }
+}
+
+/* Custom Cursor class to make sure it NEVER captures pointer-events */
+#custom-cursor-layer,
+#custom-cursor-layer * {
+  pointer-events: none !important;
+}
+
+/* True Apple iOS Liquid Glassmorphism Styling */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.liquid-glass-interactive {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-interactive:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.85);
+}
+
+/* Glassmorphism custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 138, 31, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 138, 31, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Horizontal scroll indicators/scroller for Shorts section */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Highly optimized CSS transitions representing the fluid Lime Green (#39FF14) and Cyan-Green (#00FA9A) background gradient */
+@keyframes fluidGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.dynamic-glass-gradient-bg {
+  background: linear-gradient(270deg, #39FF14, #00FA9A, #22c55e, #39FF14);
+  background-size: 300% 300%;
+  animation: fluidGradientShift 8s ease infinite;
+}
+
+.dynamic-glass-gradient-text {
+  background: linear-gradient(270deg, #39FF14, #00FA9A, #22c55e, #39FF14);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fluidGradientShift 8s ease infinite;
+}
+
+/* Animated border/shadow gradient glow for video cards */
+@keyframes dynamicGlowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.video-card-glow-container {
+  position: relative;
+  z-index: 10;
+  background: #060606 !important; /* Force solid dark background to prevent bleed-through of the glow */
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.video-card-glow-container:hover {
+  border-color: transparent !important;
+}
+
+/* Ethereal outer glow behind the card (only blurs outside because card background is solid dark) */
+.video-card-glow-container::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(270deg, #0b3d0b, #1f8a1f, #115e59, #0b3d0b);
+  background-size: 300% 300%;
+  animation: dynamicGlowShift 4s linear infinite;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(14px); /* High performance soft ethereal blur */
+  pointer-events: none;
+}
+
+/* Animated gradient border (outline) using mask clipping */
+.video-card-glow-container::after {
+  content: "";
+  position: absolute;
+  inset: -1px; /* Cover the border area perfectly */
+  border-radius: inherit;
+  padding: 1px; /* Matches the 1px border */
+  background: linear-gradient(270deg, #0b3d0b, #1f8a1f, #115e59, #0b3d0b);
+  background-size: 300% 300%;
+  animation: dynamicGlowShift 3s linear infinite;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.video-card-glow-container:hover::before,
+.video-card-glow-container:hover::after {
+  opacity: 1;
+}
+
+
