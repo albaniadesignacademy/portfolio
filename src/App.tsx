@@ -8,6 +8,7 @@ import LongFormGallery, { LONG_PROJECTS } from "./components/LongFormGallery";
 import Contact from "./components/Contact";
 import { Film, Menu, X } from "lucide-react";
 import { ShortVideo, LongVideo } from "./types";
+import { getYouTubeId } from "./utils/youtube";
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,26 +28,21 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Guarantee first video remains "Ca4Yx3tgWAs"
-        if (parsed[0]) {
-          parsed[0] = {
-            ...SHORT_PROJECTS[0],
-            youtubeId: "Ca4Yx3tgWAs",
-          };
-        }
-        return parsed;
+        // Map over saved to ensure placeholders are strictly synchronized with master, and first video uses correct ID
+        return SHORT_PROJECTS.map((master, idx) => {
+          if (idx === 0) {
+            return {
+              ...master,
+              youtubeId: master.youtubeId,
+            };
+          }
+          return master;
+        });
       } catch (e) {
         console.error("Failed to parse saved short videos:", e);
       }
     }
-    const defaults = [...SHORT_PROJECTS];
-    if (defaults[0]) {
-      defaults[0] = {
-        ...defaults[0],
-        youtubeId: "Ca4Yx3tgWAs",
-      };
-    }
-    return defaults;
+    return [...SHORT_PROJECTS];
   });
 
   const [longVideos, setLongVideos] = useState<LongVideo[]>(() => {
@@ -54,26 +50,21 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Guarantee first video remains "33IDz7utJjs"
-        if (parsed[0]) {
-          parsed[0] = {
-            ...LONG_PROJECTS[0],
-            youtubeId: "33IDz7utJjs",
-          };
-        }
-        return parsed;
+        // Map over saved to ensure placeholders are strictly synchronized with master, and first video uses correct ID
+        return LONG_PROJECTS.map((master, idx) => {
+          if (idx === 0) {
+            return {
+              ...master,
+              youtubeId: master.youtubeId,
+            };
+          }
+          return master;
+        });
       } catch (e) {
         console.error("Failed to parse saved long videos:", e);
       }
     }
-    const defaults = [...LONG_PROJECTS];
-    if (defaults[0]) {
-      defaults[0] = {
-        ...defaults[0],
-        youtubeId: "33IDz7utJjs",
-      };
-    }
-    return defaults;
+    return [...LONG_PROJECTS];
   });
 
   const handleSaveLinks = (updates: {
@@ -91,8 +82,8 @@ export default function App() {
     });
 
     // Enforce first video preservation rule
-    if (updatedShorts[0]) updatedShorts[0].youtubeId = "Ca4Yx3tgWAs";
-    if (updatedLongs[0]) updatedLongs[0].youtubeId = "33IDz7utJjs";
+    if (updatedShorts[0]) updatedShorts[0].youtubeId = SHORT_PROJECTS[0].youtubeId;
+    if (updatedLongs[0]) updatedLongs[0].youtubeId = LONG_PROJECTS[0].youtubeId;
 
     setShortVideos(updatedShorts);
     setLongVideos(updatedLongs);
@@ -289,18 +280,32 @@ export default function App() {
 
               {/* Dynamic Aspect Ratio Framed Player */}
               <div
-                className="relative w-full bg-black overflow-hidden"
+                className="relative w-full bg-black overflow-hidden flex items-center justify-center"
                 style={{
                   aspectRatio: activeVideo.ratio === "9:16" ? "9/16" : "16/9",
                 }}
               >
-                <iframe
-                  className="w-full h-full border-0 absolute inset-0"
-                  src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1&mute=0&rel=0`}
-                  title={activeVideo.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                {activeVideo.youtubeId ? (
+                  <iframe
+                    className="w-full h-full border-0 absolute inset-0"
+                    src={`https://www.youtube.com/embed/${getYouTubeId(activeVideo.youtubeId)}?autoplay=1&mute=0&rel=0`}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-zinc-950/90 z-20">
+                    <div className="h-14 w-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
+                      <Film className="h-6 w-6 text-emerald-400" />
+                    </div>
+                    <h3 className="text-white font-display font-black text-xs uppercase tracking-widest mb-2">
+                      Placeholder Slot
+                    </h3>
+                    <p className="text-[11px] text-slate-400 max-w-sm font-light leading-relaxed">
+                      This is just a placeholder slot. Future content will appear here once uploaded.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Informative Bio Details beneath */}

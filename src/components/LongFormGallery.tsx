@@ -2,40 +2,41 @@ import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { LongVideo } from "../types";
 import { useCursorEvents } from "./CustomCursor";
+import { getYouTubeId } from "../utils/youtube";
 
 export const LONG_PROJECTS: LongVideo[] = [
   {
     id: "long-1",
     title: "Gaming Video featuring a second person",
     description: "This is a gaming video, edited from a plain VOD of a stream, where all effects, changes and added content was made by me.",
-    youtubeId: "H_bV-fI8v9Q",
+    youtubeId: "https://www.youtube.com/embed/33IDz7utJjs?si=jo_sTg9JgNxyuU3l",
     client: "LONG-FORM GAMING",
     duration: "5:05",
-    category: "Commercial Craft",
+    category: "Gaming Video",
     tags: ["Color Science", "Kinetic Typography", "3D Tracking"],
     creator: "vanillamace",
   },
   {
     id: "long-2",
-    title: "Vanguard Overland - Cinematic Drone Odyssey",
-    description: "Immersive narrative landscape short film featuring warm HDR color grades, professional wind and wildlife sound designs, and panoramic spatial pans.",
-    youtubeId: "EngW7tLk6r8",
-    client: "OVERLAND MEDIA",
-    duration: "4:20",
-    category: "Cinematic Documentary",
-    tags: ["HDR Color Grading", "Wind Soundscapes", "Smooth Drone Cuts"],
-    creator: "overland",
+    title: "Placeholder Video",
+    description: "This is a placeholder slot for a future long-form video. Content will appear here soon.",
+    youtubeId: "",
+    client: "Placeholder",
+    duration: "Placeholder",
+    category: "Placeholder",
+    tags: ["Placeholder"],
+    creator: "Placeholder",
   },
   {
     id: "long-3",
-    title: "Midnight Shifter - Aston Martin Valkyrie",
-    description: "High-octane automotive SPEC commercial focusing on engine transient auditory cuts, seamless match reflections, and heavy grading enhancements.",
-    youtubeId: "vBstN9FvD54",
-    client: "VALKYRIE RACING",
-    duration: "1:00",
-    category: "Automotive SPEC",
-    tags: ["Acoustic Design", "Match Cut System", "Whip Pan Speeds"],
-    creator: "astonmartin",
+    title: "Placeholder Video",
+    description: "This is a placeholder slot for a future long-form video. Content will appear here soon.",
+    youtubeId: "",
+    client: "Placeholder",
+    duration: "Placeholder",
+    category: "Placeholder",
+    tags: ["Placeholder"],
+    creator: "Placeholder",
   },
 ];
 
@@ -99,12 +100,20 @@ export default function LongFormGallery({
                 {/* 16:9 Aspect Ratio Container */}
                 <div className="relative aspect-[16/9] w-full rounded-[16px] overflow-hidden border border-white/10 bg-black video-card-glow flex items-center justify-center">
                   {/* High-res static YouTube thumbnail with scale zoom transition on hover */}
-                  <img
-                    src={`https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`}
-                    alt={project.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                  />
+                  {project.youtubeId ? (
+                    <img
+                      src={`https://img.youtube.com/vi/${getYouTubeId(project.youtubeId)}/hqdefault.jpg`}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-zinc-900 to-black flex flex-col items-center justify-center p-4">
+                      <span className="font-display font-black text-[10px] tracking-widest text-zinc-600 uppercase">
+                        Placeholder
+                      </span>
+                    </div>
+                  )}
 
                   {/* Clean tint overlay */}
                   <div className="absolute inset-0 bg-black/35 group-hover:bg-black/15 transition-colors duration-300 z-10" />
@@ -125,7 +134,7 @@ export default function LongFormGallery({
                     onClick={() =>
                       onSelectVideo({
                         id: project.id,
-                        youtubeId: project.youtubeId,
+                        youtubeId: getYouTubeId(project.youtubeId),
                         title: project.title,
                         description: project.description,
                         ratio: "16:9",

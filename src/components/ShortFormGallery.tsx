@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Play } from "lucide-react";
 import { ShortVideo } from "../types";
 import { useCursorEvents } from "./CustomCursor";
+import { getYouTubeId } from "../utils/youtube";
 
 export const SHORT_PROJECTS: ShortVideo[] = [
   {
@@ -10,32 +11,32 @@ export const SHORT_PROJECTS: ShortVideo[] = [
     description: "This clip was edited out of a VOD. The funny moments were extracted independently, and the memes or added effects were all my personal ideas.",
     views: "18.4M Views",
     category: "Product Hook",
-    youtubeId: "Sg_GleFqU7M",
+    youtubeId: "https://youtu.be/Ca4Yx3tgWAs?si=6qhOZ3gGGgYSj8OC",
     styleTags: ["Kinetic Typography", "Whip Pans", "Phonk Wave SFX"],
     aspectRatio: "9:16",
     creator: "vanillamace",
   },
   {
     id: "short-2",
-    title: "Cyberpunk Nightfall",
-    description: "Vibrant Tokyo street travel log focusing on neon color grading mask maps, analog luma transitions, and deep binaural ASMR.",
-    views: "12.1M Views",
-    category: "Urban Cinematic",
-    youtubeId: "p_6q1M1jLhI",
-    styleTags: ["Binaural Audio", "Cyan/Pink Grade", "Speed LUTS"],
+    title: "Placeholder Video",
+    description: "This is a placeholder slot for a future short-form video. Content will appear here soon.",
+    views: "Placeholder Views",
+    category: "Placeholder",
+    youtubeId: "",
+    styleTags: ["Placeholder"],
     aspectRatio: "9:16",
-    creator: "tokyotravel",
+    creator: "Placeholder",
   },
   {
     id: "short-3",
-    title: "Minimalist Brewing ASMR",
-    description: "Relaxing micro cut loop capturing fresh espresso texture. Designed with pristine high contrast values and close-up audio gains.",
-    views: "9.5M Views",
-    category: "ASMR Lifestyle",
-    youtubeId: "e9u0S0I0B5Y",
-    styleTags: ["High Gain Audio", "Natural Grading", "Macro Stills"],
+    title: "Placeholder Video",
+    description: "This is a placeholder slot for a future short-form video. Content will appear here soon.",
+    views: "Placeholder Views",
+    category: "Placeholder",
+    youtubeId: "",
+    styleTags: ["Placeholder"],
     aspectRatio: "9:16",
-    creator: "brewmaster",
+    creator: "Placeholder",
   },
 ];
 
@@ -98,12 +99,20 @@ export default function ShortFormGallery({
               {/* Aspect Ratio 9:16 Frame */}
               <div className="relative aspect-[9/16] w-full rounded-[18px] overflow-hidden border border-white/10 bg-black flex items-center justify-center video-card-glow cursor-pointer">
                 {/* Beautiful high-res YouTube static thumbnail with hardware-accelerated scale zoom on hover */}
-                <img
-                  src={`https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`}
-                  alt={project.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
+                {project.youtubeId ? (
+                  <img
+                    src={`https://img.youtube.com/vi/${getYouTubeId(project.youtubeId)}/hqdefault.jpg`}
+                    alt={project.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-zinc-900 to-black flex flex-col items-center justify-center p-4">
+                    <span className="font-display font-black text-[10px] tracking-widest text-zinc-600 uppercase">
+                      Placeholder
+                    </span>
+                  </div>
+                )}
 
                 {/* Ambient dark tint overlay */}
                 <div className="absolute inset-0 bg-black/35 group-hover:bg-black/15 transition-colors duration-300 z-10" />
@@ -124,7 +133,7 @@ export default function ShortFormGallery({
                   onClick={() =>
                     onSelectVideo({
                       id: project.id,
-                      youtubeId: project.youtubeId,
+                      youtubeId: getYouTubeId(project.youtubeId),
                       title: project.title,
                       description: project.description,
                       ratio: "9:16",

@@ -1,7 +1,7 @@
 import { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ContactFormState } from "../types";
-import { Send, FileVideo, CheckCircle2, Instagram, Mail, Info } from "lucide-react";
+import { Send, FileVideo, CheckCircle2, Mail, Info } from "lucide-react";
 import { useCursorEvents } from "./CustomCursor";
 import ContactMesh from "./ContactMesh";
 
@@ -179,47 +179,24 @@ export default function Contact() {
                 Direct Channels
               </h3>
 
-              {/* Two Direct Channels Tiles Side-by-Side */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Instagram Channel */}
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  href="https://instagram.com/frenki.lj"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.06] hover:border-pink-500/30 transition-all text-left"
-                  {...linkCursorProps}
-                >
-                  <div className="h-10 w-10 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center shrink-0">
-                    <Instagram className="h-5 w-5 text-pink-500" />
-                  </div>
-                  <div>
-                    <span className="block font-display text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">
-                      Instagram
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-slate-200">
-                      @frenki.lj
-                    </span>
-                  </div>
-                </motion.a>
-
+              {/* Direct Channels Tiles - Email is the single direct channel */}
+              <div className="grid grid-cols-1 gap-4">
                  {/* Email Channel */}
                 <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
                   href="mailto:xfrenki@proton.me"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.06] hover:border-emerald-500/30 transition-all text-left"
+                  className="flex items-center gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.06] hover:border-emerald-500/30 transition-all text-left"
                   {...linkCursorProps}
                 >
-                  <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                    <Mail className="h-5 w-5 text-emerald-400" />
+                  <div className="h-12 w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Mail className="h-6 w-6 text-emerald-400" />
                   </div>
                   <div>
-                    <span className="block font-display text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">
+                    <span className="block font-display text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1.5">
                       Direct Email
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-200 break-all">
+                    <span className="font-mono text-sm font-semibold text-slate-200 break-all">
                       xfrenki@proton.me
                     </span>
                   </div>
