@@ -107,7 +107,7 @@ export default function Contact() {
         "ENCODING BRIEF_PAYLOAD_HQ.mp4...",
         "PACKING META PACKETS FOR ENCRYPTION...",
         "CALCULATING VIDEO RETENTION COMPACTS...",
-        "TRANSMITTING PAYLOAD SECURELY TO VALEN..."
+        "TRANSMITTING PAYLOAD SECURELY TO FRENKI..."
       ];
       const selectedLog = logPhases[Math.min(Math.floor((exportProgress / 100) * logPhases.length), logPhases.length - 1)];
       if (selectedLog) {
@@ -309,7 +309,7 @@ export default function Contact() {
                                 AESTHETIC PROTOCOL SECURITY CHECK
                               </span>
                               <span className="font-mono text-[8px] text-slate-500">
-                                BYPASS AI SPAM
+                                BOT &amp; SPAM PROTECTION
                               </span>
                             </div>
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">

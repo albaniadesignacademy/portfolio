@@ -1,6 +1,6 @@
 {
   "name": "Video Editor Portfolio",
-  "description": "A highly modern, fluid, and vibrant liquid-glass portfolio for a professional video editor featuring interactive galleries and motion controls.",
+  "description": "Portfolio for Frenki, a short-form and long-form video editor and motion designer specializing in Premiere Pro and After Effects.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
