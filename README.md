@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Frenki – Video editor & motion designer
 
-# Run and deploy your AI Studio app
+Portfolio website for Frenki: short-form and long-form edits for gaming, cinematic videos, vlogs and VOD clips, plus stream animations, intros and outros.
 
-This contains everything you need to run your app locally.
+Contact: [xfrenki@proton.me](mailto:xfrenki@proton.me)
 
-View your app in AI Studio: https://ai.studio/apps/86b49bc8-afaa-4aef-871d-79bb2222f980
+## Run locally
 
-## Run Locally
+Requires Node.js.
 
-**Prerequisites:**  Node.js
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build in dist/
+```
 
+## Adding videos
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Video lists live in `src/components/ShortFormGallery.tsx` (9:16) and `src/components/LongFormGallery.tsx` (16:9). Paste a YouTube link into an empty slot's `youtubeId` and it appears on the site; slots without a link stay hidden.
+
+## Disclaimer
+
+None of the content shown on this website belongs to me. I edit these clips to showcase my post-production and editing skills. All credit goes to the original creators of the clips.

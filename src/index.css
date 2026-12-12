@@ -1,195 +1,274 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Pacifico&family=Mr+Dafoe&display=swap');
 @import "tailwindcss";
 
+/* Archivo, self-hosted variable font (one file per subset covers every weight) */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Silkscreen, self-hosted pixel font for interface labels (never for body copy) */
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/silkscreen-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/silkscreen-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
-  --font-sans: "Inter", "Helvetica Neue", sans-serif;
-  --font-display: "Outfit", "Inter", sans-serif;
-  --font-mono: "Fira Code", "Courier New", monospace;
-  --font-cursive: "Mr Dafoe", "Pacifico", cursive;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* One neutral ramp with a faint green cast, one accent */
+  --color-ink: #0b0c0b;        /* page */
+  --color-ink-2: #121412;      /* raised surface */
+  --color-ink-3: #1a1d1a;      /* inputs, hover surface */
+  --color-line: #262a26;       /* hairlines */
+  --color-paper: #eeefe9;      /* primary text */
+  --color-mute: #a4aaa2;       /* secondary text */
+  --color-faint: #7f867d;      /* tertiary text, still 4.5:1 on ink */
+  --color-accent: #3ddc84;     /* the one green */
+  --color-accent-ink: #04140b; /* text on accent */
+  --color-accent-hi: #5ce89b;  /* hover face */
+  --color-accent-deep: #1f8f52; /* button depth, played audio */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Custom CSS variables for OLED optimization */
-:root {
-  --color-forest-dark: #000a02;
-  --color-forest-green: #0b3d0b;
-  --color-aurora-bright: #1f8a1f;
-  --color-aurora-cyan: #115e59;
-}
-
-/* Base custom styles to enable liquid smooth scrolling and scrollbar customization */
 html {
   scroll-behavior: smooth;
-  background-color: #000000; /* Strict OLED Black */
-  color: #f3f4f6;
-  overflow-x: hidden;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: #000000;
-  cursor: none; /* Auto-disabled on mobile/fine-pointers check in component */
+  background-color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-@media (pointer: fine) {
-  html, body, a, button, input, textarea, select, [role="button"], label, iframe {
-    cursor: none !important;
-  }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
-@media (pointer: coarse) {
-  body, button, input, textarea, a, select, [role="button"], label {
-    cursor: auto !important;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 0;
 }
 
-/* Custom Cursor class to make sure it NEVER captures pointer-events */
-#custom-cursor-layer,
-#custom-cursor-layer * {
-  pointer-events: none !important;
+input,
+textarea {
+  caret-color: var(--color-accent);
 }
 
-/* True Apple iOS Liquid Glassmorphism Styling */
-.liquid-glass {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
-  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.1);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-.liquid-glass-interactive {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.liquid-glass-interactive:hover {
-  background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.85);
-}
-
-/* Glassmorphism custom scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--color-ink);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(31, 138, 31, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 9999px;
+  background: var(--color-line);
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(31, 138, 31, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #3a403a;
 }
 
-/* Horizontal scroll indicators/scroller for Shorts section */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ------------------------------------------------------------------
+ * Pixel UI kit: the same language as the hero's 8-bit timeline.
+ * Pixel unit is 2px. Motion moves in steps, like the 24 fps canvas.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --px: 2px;
+  /* Stepped corners, two pixels deep */
+  --px-corners: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
 }
 
-/* Highly optimized CSS transitions representing the fluid Lime Green (#39FF14) and Cyan-Green (#00FA9A) background gradient */
-@keyframes fluidGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+/* Pixel type: Silkscreen sits on an 8px grid, so 16px keeps every glyph pixel at 2px */
+.font-pixel {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* Primary button: an accent face sitting on a darker 4px base; it presses down onto it */
+.px-btn {
+  display: inline-flex;
+  padding-bottom: 4px;
+  background: var(--color-accent-deep);
+  clip-path: var(--px-corners);
+  color: var(--color-accent-ink);
+  cursor: pointer;
+}
+.px-btn-face {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px 12px;
+  background: var(--color-accent);
+  clip-path: var(--px-corners);
+  transition: background-color 120ms steps(2, end), transform 80ms steps(2, end);
+}
+.px-btn:hover .px-btn-face {
+  background: var(--color-accent-hi);
+}
+.px-btn:active .px-btn-face {
+  transform: translateY(4px);
+}
+.px-btn:disabled {
+  cursor: wait;
+}
+.px-btn:disabled .px-btn-face {
+  background: var(--color-accent-deep);
+  transform: translateY(4px);
+}
+.px-btn:focus-visible {
+  outline: none;
+}
+.px-btn:focus-visible .px-btn-face {
+  box-shadow: inset 0 0 0 2px var(--color-accent-ink);
+}
+.px-nudge {
+  transition: transform 160ms steps(2, end);
+}
+.px-btn:hover .px-nudge,
+.px-link:hover .px-nudge,
+a:hover > .px-nudge {
+  transform: translateX(4px);
+}
+
+/* Links: a dashed pixel underline that turns into marching ants on hover,
+   like a selection marquee in an editor */
+.px-link {
+  --ants: var(--color-line);
+  padding-bottom: 6px;
+  background-image: linear-gradient(90deg, var(--ants) 50%, transparent 50%);
+  background-size: 4px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  transition: color 120ms steps(2, end);
+  cursor: pointer;
+}
+.px-link:hover,
+.px-link[aria-current="true"] {
+  --ants: var(--color-accent);
+  color: var(--color-paper);
+  animation: px-ants 400ms steps(2, end) infinite;
+}
+.px-link-quiet {
+  --ants: transparent;
+}
+@keyframes px-ants {
+  to {
+    background-position: 4px 100%;
   }
 }
 
-.dynamic-glass-gradient-bg {
-  background: linear-gradient(270deg, #39FF14, #00FA9A, #22c55e, #39FF14);
-  background-size: 300% 300%;
-  animation: fluidGradientShift 8s ease infinite;
-}
-
-.dynamic-glass-gradient-text {
-  background: linear-gradient(270deg, #39FF14, #00FA9A, #22c55e, #39FF14);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: fluidGradientShift 8s ease infinite;
-}
-
-/* Animated border/shadow gradient glow for video cards */
-@keyframes dynamicGlowShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.video-card-glow-container {
+/* Clip selection: monitor-style corner brackets snap onto a framed element on hover */
+.px-select {
   position: relative;
-  z-index: 10;
-  background: #060606 !important; /* Force solid dark background to prevent bleed-through of the glow */
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
-
-.video-card-glow-container:hover {
-  border-color: transparent !important;
-}
-
-/* Ethereal outer glow behind the card (only blurs outside because card background is solid dark) */
-.video-card-glow-container::before {
+.px-select::after {
+  --c: var(--color-accent);
   content: "";
   position: absolute;
-  inset: -2px;
-  background: linear-gradient(270deg, #0b3d0b, #1f8a1f, #115e59, #0b3d0b);
-  background-size: 300% 300%;
-  animation: dynamicGlowShift 4s linear infinite;
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: blur(14px); /* High performance soft ethereal blur */
-  pointer-events: none;
-}
-
-/* Animated gradient border (outline) using mask clipping */
-.video-card-glow-container::after {
-  content: "";
-  position: absolute;
-  inset: -1px; /* Cover the border area perfectly */
-  border-radius: inherit;
-  padding: 1px; /* Matches the 1px border */
-  background: linear-gradient(270deg, #0b3d0b, #1f8a1f, #115e59, #0b3d0b);
-  background-size: 300% 300%;
-  animation: dynamicGlowShift 3s linear infinite;
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
+  inset: -10px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 12px 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px 12px,
+    linear-gradient(var(--c), var(--c)) top right / 12px 2px,
+    linear-gradient(var(--c), var(--c)) top right / 2px 12px,
+    linear-gradient(var(--c), var(--c)) bottom left / 12px 2px,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px 12px,
+    linear-gradient(var(--c), var(--c)) bottom right / 12px 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+  transition: inset 120ms steps(2, end), opacity 120ms steps(1, end);
 }
-
-.video-card-glow-container:hover::before,
-.video-card-glow-container:hover::after {
+.group:hover .px-select::after,
+.group:focus-within .px-select::after,
+.px-select.is-on::after {
+  inset: -6px;
   opacity: 1;
 }
 
+/* Pixel loading bar: blocks fill in steps */
+.px-load {
+  display: inline-block;
+  width: 30px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 6px) left / 0 100% no-repeat;
+  animation: px-load 900ms steps(5, end) infinite;
+}
+@keyframes px-load {
+  to {
+    background-size: 30px 100%;
+  }
+}
 
+/* Logo mark: the full stop is one square pixel */
+.px-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 3px;
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -3,44 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Frenki – Video Editor &amp; Motion Designer</title>
+    <title>Frenki – Video editor &amp; motion designer</title>
     <meta
       name="description"
-      content="Portfolio for Frenki, a short-form and long-form video editor and motion designer specializing in Premiere Pro and After Effects."
+      content="Video editor and motion designer. Short-form and long-form edits for gaming, cinematic videos, vlogs and VOD clips, plus stream animations, intros and outros."
     />
-    <meta name="theme-color" content="#0b3d0b" />
+    <meta name="author" content="Frenki" />
+    <meta name="theme-color" content="#0b0c0b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="%SITE_URL%/" />
 
-    <!-- OpenGraph Embed Metadata -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Frenki" />
-    <meta property="og:title" content="Frenki – Video Editor &amp; Motion Designer" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Frenki – Video editor &amp; motion designer" />
     <meta
       property="og:description"
-      content="Portfolio for Frenki, a short-form and long-form video editor and motion designer specializing in Premiere Pro and After Effects."
+      content="Video editor and motion designer. Short-form and long-form edits for gaming, cinematic videos, vlogs and VOD clips, plus stream animations, intros and outros."
     />
-    <meta property="og:image" content="/assets/aistudio/IMG_7120_9761eb19.jpeg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Frenki – Video Editor &amp; Motion Designer" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Frenki – Video editor &amp; motion designer" />
 
-    <!-- Twitter / X Embed Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Frenki – Video Editor &amp; Motion Designer" />
+    <meta name="twitter:title" content="Frenki – Video editor &amp; motion designer" />
     <meta
       name="twitter:description"
-      content="Portfolio for Frenki, a short-form and long-form video editor and motion designer specializing in Premiere Pro and After Effects."
+      content="Video editor and motion designer. Short-form and long-form edits for gaming, cinematic videos, vlogs and VOD clips, plus stream animations, intros and outros."
     />
-    <meta name="twitter:image" content="/assets/aistudio/IMG_7120_9761eb19.jpeg" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+    <meta name="twitter:image:alt" content="Frenki – Video editor &amp; motion designer" />
 
-    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Frenki",
-        "jobTitle": "Video Editor & Motion Designer",
-        "description": "Portfolio for Frenki, a short-form and long-form video editor and motion designer specializing in Premiere Pro and After Effects.",
-        "email": "mailto:xfrenki@proton.me",
-        "image": "/assets/aistudio/IMG_7120_9761eb19.jpeg"
+        "jobTitle": "Video editor and motion designer",
+        "description": "Video editor and motion designer. Short-form and long-form edits for gaming, cinematic videos, vlogs and VOD clips, plus stream animations, intros and outros.",
+        "email": "xfrenki@proton.me",
+        "url": "%SITE_URL%/",
+        "image": "%SITE_URL%/og-image.png",
+        "knowsAbout": ["Video editing", "Motion design", "Adobe Premiere Pro", "Adobe After Effects"]
       }
     </script>
   </head>
@@ -49,4 +61,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

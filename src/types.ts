@@ -22,6 +22,14 @@ export interface LongVideo {
   creator?: string;
 }
 
+export interface ActiveVideo {
+  id: string;
+  youtubeId: string;
+  title: string;
+  description: string;
+  ratio: "9:16" | "16:9";
+}
+
 export interface SocialLink {
   id: string;
   platform: "YouTube" | "Tiktok" | "Instagram" | "LinkedIn" | "Fiverr" | "Upwork" | "Email";
