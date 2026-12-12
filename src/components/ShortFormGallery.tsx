@@ -12,6 +12,7 @@ export const SHORT_PROJECTS: ShortVideo[] = [
     youtubeId: "https://youtu.be/Ca4Yx3tgWAs?si=6qhOZ3gGGgYSj8OC",
     styleTags: ["Kinetic Typography", "Whip Pans", "Phonk Wave SFX"],
     aspectRatio: "9:16",
+    duration: "2:27",
     creator: "vanillamace",
   },
   {
@@ -23,6 +24,7 @@ export const SHORT_PROJECTS: ShortVideo[] = [
     youtubeId: "",
     styleTags: ["Placeholder"],
     aspectRatio: "9:16",
+    duration: "",
     creator: "Placeholder",
   },
   {
@@ -34,6 +36,7 @@ export const SHORT_PROJECTS: ShortVideo[] = [
     youtubeId: "",
     styleTags: ["Placeholder"],
     aspectRatio: "9:16",
+    duration: "",
     creator: "Placeholder",
   },
 ];
@@ -57,7 +60,7 @@ export default function ShortFormGallery({
           <p className="font-pixel text-faint">9:16 · Vertical</p>
         </div>
         <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed text-mute">
-          Examples of short-form videos I have edited. Credit for the original clips goes to the original creators.
+          Examples of short-form videos I have edited. All credit for the clips goes to the original creators.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4 [&>*]:max-w-[280px] sm:[&>*]:max-w-none">
@@ -65,6 +68,7 @@ export default function ShortFormGallery({
             <VideoCard
               key={p.id}
               creator={p.creator}
+              duration={p.duration}
               onSelect={onSelectVideo}
               video={{ id: p.id, youtubeId: p.youtubeId, title: p.title, description: p.description, ratio: "9:16" }}
             />

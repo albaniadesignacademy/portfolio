@@ -7,6 +7,7 @@ export interface ShortVideo {
   youtubeId: string; // YouTube Shorts Video ID (e.g., "Sg_GleFqU7M")
   styleTags: string[]; // e.g. ["Seamless Match Cut", "Fast-Paced", "Sound Design"]
   aspectRatio: "9:16";
+  duration: string; // e.g. "0:58"; shown on the thumbnail
   creator?: string;
 }
 
@@ -16,7 +17,7 @@ export interface LongVideo {
   description: string;
   youtubeId: string; // e.g. "dQw4w9WgXcQ"
   client: string;
-  duration: string;
+  duration: string; // e.g. "5:05"; shown on the thumbnail
   category: string;
   tags: string[]; // e.g. ["Commercial", "Color Grading", "Multi-Cam"]
   creator?: string;

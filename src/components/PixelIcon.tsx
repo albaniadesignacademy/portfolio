@@ -1,6 +1,8 @@
 // Hand-drawn pixel icons on the same grid as the hero animation. Each row is one pixel tall.
 const ICONS = {
   play: ["1000", "1100", "1110", "1111", "1110", "1100", "1000"],
+  /** Same height as a Silkscreen capital at 16px, for sitting inline with pixel text */
+  playSmall: ["100", "110", "111", "110", "100"],
   arrowRight: ["0000100", "0000010", "1111111", "0000010", "0000100"],
   arrowUpRight: ["0011111", "0000011", "0000101", "0001001", "0010000", "0100000", "1000000"],
   close: ["1000001", "0100010", "0010100", "0001000", "0010100", "0100010", "1000001"],

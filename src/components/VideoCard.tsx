@@ -7,11 +7,12 @@ type Props = {
   key?: string;
   video: ActiveVideo;
   creator?: string;
-  meta?: string;
+  /** Video length, e.g. "2:27"; shown in the timecode chip */
+  duration?: string;
   onSelect: (video: ActiveVideo) => void;
 };
 
-export default function VideoCard({ video, creator, meta, onSelect }: Props) {
+export default function VideoCard({ video, creator, duration, onSelect }: Props) {
   const id = getYouTubeId(video.youtubeId);
   const vertical = video.ratio === "9:16";
 
@@ -38,12 +39,14 @@ export default function VideoCard({ video, creator, meta, onSelect }: Props) {
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover brightness-[0.78] transition-[filter] duration-200 ease-[steps(3,end)] group-hover:brightness-100"
           />
-          <span className="absolute left-3 bottom-3 flex h-10 w-10 items-center justify-center bg-paper text-ink transition-colors duration-150 ease-[steps(2,end)] [clip-path:var(--px-corners)] group-hover:bg-accent group-hover:text-accent-ink">
-            <PixelIcon name="play" px={3} className="ml-[3px]" />
+          {/* Timecode chip, like the monitor readout in the hero: play arrow + length. Lights up when the clip is selected. */}
+          <span className="font-pixel absolute bottom-3 left-3 flex items-center gap-2 bg-ink px-2.5 pt-[7px] pb-[5px] text-paper transition-colors duration-150 ease-[steps(2,end)] group-hover:bg-accent group-hover:text-accent-ink">
+            <PixelIcon
+              name="playSmall"
+              className="-mt-0.5 text-accent transition-colors duration-150 ease-[steps(2,end)] group-hover:text-accent-ink"
+            />
+            {duration || "Play"}
           </span>
-          {meta && (
-            <span className="font-pixel absolute right-3 bottom-3 bg-ink px-2 pt-[7px] pb-[5px] text-paper">{meta}</span>
-          )}
         </button>
       </div>
 

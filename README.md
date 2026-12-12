@@ -16,7 +16,7 @@ npm run build   # production build in dist/
 
 ## Adding videos
 
-Video lists live in `src/components/ShortFormGallery.tsx` (9:16) and `src/components/LongFormGallery.tsx` (16:9). Paste a YouTube link into an empty slot's `youtubeId` and it appears on the site; slots without a link stay hidden.
+Video lists live in `src/components/ShortFormGallery.tsx` (9:16) and `src/components/LongFormGallery.tsx` (16:9). Paste a YouTube link into an empty slot's `youtubeId` and its length into `duration` (e.g. `2:27`), and it appears on the site; slots without a link stay hidden.
 
 ## Disclaimer
 

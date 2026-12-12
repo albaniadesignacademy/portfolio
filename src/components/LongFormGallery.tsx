@@ -4,7 +4,7 @@ import VideoCard from "./VideoCard";
 export const LONG_PROJECTS: LongVideo[] = [
   {
     id: "long-1",
-    title: "Gaming Video featuring a second person",
+    title: "Gaming video featuring a second person",
     description:
       "This is a gaming video, edited from a plain VOD of a stream, where all effects, changes and added content was made by me.",
     youtubeId: "https://www.youtube.com/embed/33IDz7utJjs?si=jo_sTg9JgNxyuU3l",
@@ -20,7 +20,7 @@ export const LONG_PROJECTS: LongVideo[] = [
     description: "This is a placeholder slot for a future long-form video. Content will appear here soon.",
     youtubeId: "",
     client: "Placeholder",
-    duration: "Placeholder",
+    duration: "",
     category: "Placeholder",
     tags: ["Placeholder"],
     creator: "Placeholder",
@@ -31,7 +31,7 @@ export const LONG_PROJECTS: LongVideo[] = [
     description: "This is a placeholder slot for a future long-form video. Content will appear here soon.",
     youtubeId: "",
     client: "Placeholder",
-    duration: "Placeholder",
+    duration: "",
     category: "Placeholder",
     tags: ["Placeholder"],
     creator: "Placeholder",
@@ -65,7 +65,7 @@ export default function LongFormGallery({
             <VideoCard
               key={p.id}
               creator={p.creator}
-              meta={p.duration}
+              duration={p.duration}
               onSelect={onSelectVideo}
               video={{ id: p.id, youtubeId: p.youtubeId, title: p.title, description: p.description, ratio: "16:9" }}
             />
