@@ -253,13 +253,6 @@ a:hover > .px-nudge {
 }
 
 /* Logo mark: the full stop is one square pixel */
-.px-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-left: 3px;
-  background: var(--color-accent);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

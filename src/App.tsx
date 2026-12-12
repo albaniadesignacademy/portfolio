@@ -6,6 +6,7 @@ import LongFormGallery, { LONG_PROJECTS } from "./components/LongFormGallery";
 import Contact from "./components/Contact";
 import { ActiveVideo } from "./types";
 import { getYouTubeId } from "./utils/youtube";
+import Logo from "./components/Logo";
 import PixelIcon from "./components/PixelIcon";
 
 // Stepped easing: interface motion ticks like the 24 fps hero timeline
@@ -63,10 +64,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="text-lg font-extrabold tracking-[-0.02em] text-paper cursor-pointer"
+            aria-label="Frenki, back to top"
+            className="cursor-pointer"
           >
-            Frenki
-            <span className="px-dot" />
+            <Logo />
           </button>
 
           <ul className="hidden items-center gap-8 md:flex">
@@ -188,10 +189,9 @@ export default function App() {
 
       <footer className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-12 md:px-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-            <p className="font-extrabold tracking-[-0.02em] text-paper">
-              Frenki
-              <span className="px-dot" />
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <p>
+              <Logo />
             </p>
             <a href="mailto:xfrenki@proton.me" className="px-link text-sm text-mute">
               xfrenki@proton.me
